@@ -13,9 +13,17 @@ window.SITE = {
   media: {
     avatar: "media/avatar.jpg",
     cover: "media/narin-cover.jpg",
+    hero: "media/hero-narin.jpg",
+    intro: "media/hero-narin.jpg",
     featuredPoster: "media/still-03.jpg",
     featuredVideo: "videos/narin-ep01.mp4",
+    narinStill: "media/narin-still.jpg",
   },
+  marks: [
+    { name: "Kolbo.AI", note: { ko: "공식 크리에이터 파트너", en: "Official creative partner" } },
+    { name: "Zopia", note: { ko: "크리에이터 프로그램", en: "Creator program" } },
+    { name: "CapCut", note: { ko: "NARIN 편집", en: "NARIN edit" } },
+  ],
   stats: {
     followers: "3,290",
     recentViews: { ko: "12.6만", en: "126K" },
@@ -165,8 +173,8 @@ window.SITE = {
       nav: {
         works: "작품",
         channel: "채널",
-        partners: "협업",
-        services: "서비스",
+        partners: "함께",
+        services: "협업",
         contact: "문의",
         cta: "협업 문의",
         menu: "메뉴",
@@ -174,11 +182,13 @@ window.SITE = {
         lang: "EN",
       },
       hero: {
-        eyebrow: "AI 숏드라마 크리에이터",
-        headline: ["짧은 장면으로", "이야기를 만듭니다."],
-        lead: "깨미는 X @heyantgo에서 AI 숏드라마와 실전 콘텐츠를 만듭니다. NARIN EP.01은 기획부터 3개국어 자막까지 혼자 완성했습니다.",
-        primary: "협업 문의",
-        secondary: "대표작 보기",
+        role: "AI 숏드라마 크리에이터",
+        contact: "문의하기",
+      },
+      intro: {
+        kicker: "소개",
+        title: "짧은 장면, 그리고 남는 정보",
+        body: "깨미는 X @heyantgo에서 AI 숏드라마와 실전 콘텐츠를 만듭니다. NARIN EP.01은 기획, 프롬프트 설계, 영상 생성, 3개국어 자막 편집까지 혼자 완성했습니다.",
       },
       stats: [
         { value: "followers", label: "X 팔로워", detail: "2026년 11월 개설" },
@@ -188,9 +198,10 @@ window.SITE = {
       featuredPlay: "NARIN EP.01 재생",
       works: {
         kicker: "작품",
-        title: "대표작과 공개 영상",
+        title: "대표작",
         lead: "실사 숏드라마를 중심으로, 같은 프롬프트 비교와 챌린지 단편도 올립니다.",
         open: "원문 보기",
+        play: "재생",
         gallery: "NARIN EP.01 장면",
         facts: [
           ["시리즈", "NARIN SERIES · Instagram @antrofilms"],
@@ -201,7 +212,7 @@ window.SITE = {
       },
       channel: {
         kicker: "채널",
-        title: "숫자로 보는 최근 흐름",
+        title: "최근 숫자",
         lead: "2026년 12월 31일 기준 X @heyantgo 공개 지표입니다. 12월 19일 이전 팔로워 수는 근사치입니다.",
         recentTitle: "최근 25개 원글",
         recentPeriod: "12/26–12/31",
@@ -218,7 +229,7 @@ window.SITE = {
         lead: "2026년 12월 기준 크리에이터 프로그램 활동입니다.",
       },
       services: {
-        kicker: "서비스",
+        kicker: "협업",
         title: "가능한 협업",
         items: [
           {
@@ -255,8 +266,8 @@ window.SITE = {
       nav: {
         works: "Works",
         channel: "Channel",
-        partners: "Partners",
-        services: "Services",
+        partners: "With",
+        services: "Collaborate",
         contact: "Contact",
         cta: "Contact",
         menu: "Menu",
@@ -264,11 +275,13 @@ window.SITE = {
         lang: "KO",
       },
       hero: {
-        eyebrow: "AI short-drama creator",
-        headline: ["Short scenes.", "Clear stories."],
-        lead: "Kkaemi makes AI short dramas and practical posts on X @heyantgo. NARIN EP.01 was planned, generated, edited, and subtitled in three languages by one person.",
-        primary: "Get in touch",
-        secondary: "Watch film",
+        role: "AI short-drama creator",
+        contact: "Contact",
+      },
+      intro: {
+        kicker: "About",
+        title: "Short scenes, and notes that stay",
+        body: "Kkaemi makes AI short dramas and practical posts on X @heyantgo. NARIN EP.01 was planned, prompted, generated, and subtitled in three languages by one person.",
       },
       stats: [
         { value: "followers", label: "X followers", detail: "Started Nov 2026" },
@@ -278,9 +291,10 @@ window.SITE = {
       featuredPlay: "Play NARIN EP.01",
       works: {
         kicker: "Works",
-        title: "Featured film and public videos",
+        title: "Selected work",
         lead: "Realistic short drama first, plus same-prompt comparisons and a challenge short.",
         open: "View post",
+        play: "Play",
         gallery: "NARIN EP.01 stills",
         facts: [
           ["Series", "NARIN SERIES · Instagram @antrofilms"],
@@ -308,7 +322,7 @@ window.SITE = {
         lead: "Creator-program activity as of December 2026.",
       },
       services: {
-        kicker: "Services",
+        kicker: "Collaborate",
         title: "Ways to work together",
         items: [
           {
