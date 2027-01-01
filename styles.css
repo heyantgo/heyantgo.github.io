@@ -194,53 +194,106 @@ html[lang="ko"] .kicker {
 
 .hero {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  min-height: calc(100svh - var(--header));
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: stretch;
   background: #fff;
+  border-bottom: 1px solid var(--line);
 }
-.hero-photo {
+.hero-scene {
+  display: grid;
+  place-items: center;
+  background: #111;
+  padding: 0;
+}
+.hero-frame {
   position: relative;
-  min-height: calc(100svh - var(--header));
-  height: 100%;
-  background: #1a1a1a;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  overflow: hidden;
 }
-.hero-photo img {
+.hero-frame video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 12%;
+  background: #111;
+  cursor: pointer;
 }
+.hero-play {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 14%;
+}
+.hero-scene.is-watching .hero-play { display: none; }
+.hero-play span {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  position: relative;
+}
+.hero-play span::before {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 18px;
+  border-style: solid;
+  border-width: 11px 0 11px 16px;
+  border-color: transparent transparent transparent #171717;
+}
+.hero-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  margin: 0;
+  padding: 6px 9px;
+  background: rgba(17, 17, 17, 0.72);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+.hero-scene.is-watching .hero-caption { display: none; }
 .hero-copy {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 64px 8vw 64px 7vw;
+  padding: 40px 6vw 40px 5vw;
 }
-.hero-name {
+.hero-title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(84px, 9vw, 128px);
-  line-height: 0.92;
-  letter-spacing: -0.05em;
+  font-size: clamp(32px, 3.15vw, 46px);
+  line-height: 1.24;
+  letter-spacing: -0.04em;
 }
-.hero-handle {
-  margin-top: 18px;
-  font-family: var(--latin);
-  font-style: italic;
-  font-size: 22px;
+.hero-byline {
+  margin-top: 16px;
+  font-size: 16px;
   color: #3a3a3a;
 }
-.hero-role {
+.hero-support {
   margin-top: 18px;
+  max-width: 28em;
   color: var(--muted);
   font-size: 16px;
+  line-height: 1.6;
 }
-.hero-contact {
-  margin-top: 28px;
-  width: fit-content;
+.hero-proof {
+  margin-top: 14px;
+  color: var(--ink);
   font-size: 14px;
-  border-bottom: 1px solid #171717;
-  padding-bottom: 2px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
 }
 
 .marks {
@@ -620,17 +673,19 @@ html[lang="ko"] .kicker {
     grid-template-columns: 1fr;
     min-height: 0;
   }
-  .hero-photo {
+  .hero-scene {
     min-height: 0;
-    height: min(52vh, 430px);
+    padding: 0;
   }
   .hero-copy {
-    padding: 28px 20px 32px;
+    padding: 22px 20px 28px;
   }
-  .hero-name { font-size: 58px; }
-  .hero-handle { margin-top: 12px; font-size: 20px; }
-  .hero-role { margin-top: 12px; }
-  .hero-contact { margin-top: 18px; }
+  .hero-title { font-size: 30px; }
+  .hero-byline { margin-top: 10px; font-size: 15px; }
+  .hero-support { margin-top: 12px; font-size: 15px; }
+  .hero-proof { margin-top: 10px; }
+  .hero-actions { margin-top: 18px; }
+  .hero-actions .btn { flex: 1 1 140px; }
   .marks { padding: 22px 16px 24px; }
   .marks-row { gap: 18px 22px; }
   .mark { min-width: 96px; }

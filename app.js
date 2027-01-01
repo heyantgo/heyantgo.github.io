@@ -91,14 +91,24 @@
     const works = orderedWorks();
     app.innerHTML = `
       <section class="hero" id="hero">
-        <div class="hero-photo">
-          <img src="${site.media.hero}" alt="${t(featured.title)}" />
+        <div class="hero-scene" data-hero-scene>
+          <div class="hero-frame">
+            <video muted loop playsinline webkit-playsinline autoplay preload="metadata" poster="${site.media.heroScene}" src="${site.media.heroLoop}"></video>
+            <button class="hero-play" type="button" aria-label="${c.featuredPlay}">
+              <span></span>
+            </button>
+            <p class="hero-caption">${c.hero.caption}</p>
+          </div>
         </div>
         <div class="hero-copy">
-          <h1 class="hero-name">${t(site.name)}</h1>
-          <p class="hero-handle">heyantgo</p>
-          <p class="hero-role">${c.hero.role}</p>
-          <a class="hero-contact" href="#contact">${c.hero.contact}</a>
+          <h1 class="hero-title">${c.hero.title}</h1>
+          <p class="hero-byline">${t(site.name)} · ${site.handle}</p>
+          <p class="hero-support">${c.hero.support}</p>
+          <p class="hero-proof">${c.hero.proof}</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#works">${c.hero.works}</a>
+            <a class="btn" href="#contact">${c.hero.contact}</a>
+          </div>
         </div>
       </section>
 
@@ -298,8 +308,67 @@
     `;
 
     bindPlayers();
+    bindHero();
     const copyBtn = app.querySelector("[data-copy]");
     if (copyBtn) copyBtn.addEventListener("click", () => copyEmail(copyBtn));
+  }
+
+  function bindHero() {
+    const scene = app.querySelector("[data-hero-scene]");
+    if (!scene) return;
+    const video = scene.querySelector("video");
+    const playBtn = scene.querySelector(".hero-play");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const showPaused = () => scene.classList.add("is-paused");
+    const hidePaused = () => scene.classList.remove("is-paused");
+
+    const playMutedLoop = () => {
+      scene.classList.remove("is-watching");
+      video.muted = true;
+      video.loop = true;
+      video.controls = false;
+      if (!video.getAttribute("src") || !video.getAttribute("src").includes("narin-ep01-hero")) {
+        video.src = site.media.heroLoop;
+      }
+      video.play().then(hidePaused).catch(showPaused);
+    };
+
+    const playEpisode = () => {
+      scene.classList.add("is-watching");
+      hidePaused();
+      video.loop = false;
+      video.muted = false;
+      video.controls = true;
+      video.src = site.featured.video;
+      video.play().catch(() => {
+        video.muted = true;
+        video.play().catch(showPaused);
+      });
+    };
+
+    video.addEventListener("playing", hidePaused);
+    video.addEventListener("pause", () => {
+      if (!video.ended) showPaused();
+    });
+    video.addEventListener("ended", () => {
+      scene.classList.remove("is-watching");
+      playMutedLoop();
+    });
+    playBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      playEpisode();
+    });
+    video.addEventListener("click", () => {
+      if (!scene.classList.contains("is-watching")) playEpisode();
+    });
+
+    if (reduceMotion) {
+      video.pause();
+      showPaused();
+    } else {
+      playMutedLoop();
+    }
   }
 
   function bindPlayers() {

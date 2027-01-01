@@ -14,6 +14,8 @@ window.SITE = {
     avatar: "media/avatar.jpg",
     cover: "media/narin-cover.jpg",
     hero: "media/hero-narin.jpg",
+    heroScene: "media/hero-scene.jpg",
+    heroLoop: "videos/narin-ep01-hero.mp4",
     intro: "media/hero-narin.jpg",
     featuredPoster: "media/still-03.jpg",
     featuredVideo: "videos/narin-ep01.mp4",
@@ -182,8 +184,12 @@ window.SITE = {
         lang: "EN",
       },
       hero: {
-        role: "AI 숏드라마 크리에이터",
-        contact: "문의하기",
+        title: "AI로 실사 숏드라마를 만듭니다",
+        support: "AI 숏드라마 NARIN 시리즈 · AI 영상 툴 비교 리뷰 · 실사용 정보 스레드",
+        proof: "X 팔로워 3,290 · 최고 조회 7.4만",
+        works: "작품 보기",
+        contact: "협업 문의",
+        caption: "AI 숏드라마 · NARIN EP.01",
       },
       intro: {
         kicker: "소개",
@@ -275,8 +281,12 @@ window.SITE = {
         lang: "KO",
       },
       hero: {
-        role: "AI short-drama creator",
-        contact: "Contact",
+        title: "I make cinematic AI short dramas",
+        support: "AI short drama NARIN series · AI video tool comparison reviews · Hands-on info threads",
+        proof: "X followers 3,290 · Top post 74K views",
+        works: "View work",
+        contact: "Collaborate",
+        caption: "AI short drama · NARIN EP.01",
       },
       intro: {
         kicker: "About",
